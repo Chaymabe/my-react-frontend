@@ -5,29 +5,72 @@ import "./LoginForm.css";
 import type { FormData } from "./LoginForm.types";
 import { INITIAL_FORM_DATA } from "./LoginForm.constants";
 
-
 interface LoginFormProps {
   isSignup?: boolean;
 }
 
 const LoginForm: React.FC<LoginFormProps> = ({ isSignup = false }) => {
-  const { t } = useTranslation(); // 🔹 Hook pour traductions
-  const [formData, setFormData] = useState<FormData>( INITIAL_FORM_DATA);
+  const { t } = useTranslation();
+  const [formData, setFormData] = useState<FormData>(INITIAL_FORM_DATA);
   const navigate = useNavigate();
+  const [loading, setLoading] = useState(false);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>): void => {
     const { name, value } = e.target;
     setFormData(prev => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>): void => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+
     if (isSignup && formData.password !== formData.confirmPassword) {
-      alert(t("login.passwordMismatch")); // 🔹 traduction
+      alert(t("login.passwordMismatch"));
       return;
     }
-    console.log("Formulaire soumis :", formData);
-    navigate("/");
+
+    setLoading(true);
+
+    try {
+      const url = isSignup
+        ? "http://localhost:5000/auth/signup"
+        : "http://localhost:5000/auth/login";
+
+      const response = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          firstName: formData.firstName,
+          lastName: formData.lastName,
+          email: formData.email,
+          password: formData.password,
+        }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        alert(data.error || "Erreur lors de la connexion/inscription");
+        setLoading(false);
+        return;
+      }
+
+      console.log("Succès :", data);
+
+      if (!isSignup) {
+        // Login réussi → stocker le token
+        localStorage.setItem("token", data.token);
+        navigate("/"); // redirection vers la page d'accueil
+      } else {
+        // Signup réussi → rediriger vers login pour se connecter
+        navigate("/login");
+        alert("Inscription réussie ! Connectez-vous.");
+      }
+    } catch (err: any) {
+      console.error("Erreur fetch login/signup :", err);
+      alert("Erreur serveur, impossible de se connecter/inscrire");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -99,8 +142,12 @@ const LoginForm: React.FC<LoginFormProps> = ({ isSignup = false }) => {
             </div>
           )}
 
-          <button type="submit" className="auth-submit">
-            {isSignup ? t("login.signupButton") : t("login.loginButton")}
+          <button type="submit" className="auth-submit" disabled={loading}>
+            {loading
+              ? t("login.loading")
+              : isSignup
+              ? t("login.signupButton")
+              : t("login.loginButton")}
           </button>
 
           <p className="auth-toggle">

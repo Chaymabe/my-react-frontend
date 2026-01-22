@@ -1,15 +1,17 @@
 .best-sellers {
-  padding: 0.2rem 2rem;  /* réduire padding */
+  padding: 2rem 2rem 4rem 2rem; /* padding-top, padding-bottom plus généreux */
   background: linear-gradient(135deg, #000, #1a1a1a);
   color: white;
   text-align: center;
-  margin-top: 0; /* enlever marge inutile */
-}
-.best-sellers h2 {
-  margin-top: 0.5rem; /* réduire marge supérieure */
-  margin-bottom: 1rem; 
+  margin-top: 0;
 }
 
+
+.best-sellers h2 {
+  margin-top: 0;
+  margin-bottom: 1rem;
+  animation: fadeInUp 0.8s ease-in-out;
+}
 
 .products-grid {
   display: flex;
@@ -26,6 +28,7 @@
   text-align: center;
   box-shadow: 0 4px 15px rgba(0,0,0,0.4);
   transition: transform 0.3s, box-shadow 0.3s;
+  animation: fadeInUp 0.8s ease forwards;
 }
 
 .product-card:hover {
@@ -34,7 +37,7 @@
 }
 
 .product-card img {
-  width: 220px; /* un peu plus grand */
+  width: 220px;
   height: 220px;
   object-fit: cover;
   margin-bottom: 0.8rem;
@@ -54,19 +57,23 @@
 
 .product-card .add-cart {
   padding: 0.5rem 0.8rem;
-  background: white;
-  border: none;
+  background: #000;        /* fond noir */
+  border: 1px solid #fff;  /* bord blanc pour le contraste */
   border-radius: 5px;
-  color: black;
+  color: #fff;             /* texte blanc */
   cursor: pointer;
   font-size: 0.9rem;
+  transition: all 0.3s ease;
 }
 
 .product-card .add-cart:hover {
-  background: #ddd;
+  background: #222;        /* léger éclaircissement au hover */
+  box-shadow: 0 0 10px #fff, 0 0 20px rgba(255,255,255,0.2);
+  transform: translateY(-2px);
 }
 
-/* Animation texte */
+
+/* Animation */
 @keyframes fadeInUp {
   from { opacity: 0; transform: translateY(30px); }
   to { opacity: 1; transform: translateY(0); }

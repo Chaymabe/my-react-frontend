@@ -1,3 +1,4 @@
+// src/config/data/products.data.ts
 import { PRODUCT_CATEGORIES, PRODUCT_IMAGE_PATHS } from "../constants/products.constants";
 import { Product, ProductFilter } from "../types/products.types";  
 
@@ -7,9 +8,9 @@ export const PRODUCTS_DATA: Product[] = [
     name: "Led murale",
     price: 120,
     description: "Éclairage mural LED moderne",
-    category: PRODUCT_CATEGORIES.LIVING_ROOM,      // catégorie Lumière
+    category: PRODUCT_CATEGORIES.LIVING_ROOM,
     isPromo: true,
-    imagePath: PRODUCT_IMAGE_PATHS.LED_MURALE,
+    image: PRODUCT_IMAGE_PATHS.LED_MURALE,  // <-- modifié ici
     stock: 15
   },
   {
@@ -19,7 +20,7 @@ export const PRODUCTS_DATA: Product[] = [
     description: "Lampe basse consommation",
     category: PRODUCT_CATEGORIES.BATHROOM,      
     isPromo: false,
-    imagePath: PRODUCT_IMAGE_PATHS.LAMPE_ECO,
+    image: PRODUCT_IMAGE_PATHS.LAMPE_ECO,  // <-- modifié ici
     stock: 8
   },
   {
@@ -29,12 +30,9 @@ export const PRODUCTS_DATA: Product[] = [
     description: "Lampadaire contemporain",
     category: PRODUCT_CATEGORIES.LIVING_ROOM, 
     isPromo: true,
-    imagePath: PRODUCT_IMAGE_PATHS.LAMPE_DESIGN,
+    image: PRODUCT_IMAGE_PATHS.LAMPE_DESIGN, // <-- modifié ici
     stock: 5
   },
- 
-
-
 ];
 
 export const DEFAULT_FILTER: ProductFilter = {

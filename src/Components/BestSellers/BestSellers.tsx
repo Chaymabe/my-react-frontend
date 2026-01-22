@@ -10,10 +10,10 @@ import product4 from '../../assets/article4.jpg';
 import { AppRouter } from '../../config/constants/route.constants';
 
 const products = [
-  { id: 1, name: "Modern", price: "120dt", image: product1 },
-  { id: 2, name: "Lamp", price: "80dt", image: product2 },
-  { id: 3, name: "Applique Murale", price: "60dt", image: product3 },
-  { id: 4, name: "Solar powred path lights", price: "150dt", image: product4 },
+  { id: 1, nameKey: "products.names.modern", price: 120, image: product1 },
+  { id: 2, nameKey: "products.names.lamp", price: 80, image: product2 },
+  { id: 3, nameKey: "products.names.wallSconce", price: 60, image: product3 },
+  { id: 4, nameKey: "products.names.solarPathLights", price: 150, image: product4 },
 ];
 
 const BestSellers: React.FC = () => {
@@ -31,9 +31,9 @@ const BestSellers: React.FC = () => {
       <div className="products-grid">
         {products.map(prod => (
           <div className="product-card" key={prod.id}>
-            <img src={prod.image} alt={prod.name} />
-            <h3>{prod.name}</h3>
-            <p className="price">{prod.price}</p>
+            <img src={prod.image} alt={t(prod.nameKey)} />
+            <h3>{t(prod.nameKey)}</h3>
+            <p className="price">{prod.price} dt</p>
             <button 
               className="add-cart" 
               onClick={() => handleAddToCart(prod)}

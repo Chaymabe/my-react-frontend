@@ -2,6 +2,7 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { AppRouter } from '../../config/constants/route.constants'; 
 import './HeroSection.css';
 
 const HeroSection: React.FC = () => {
@@ -16,13 +17,13 @@ const HeroSection: React.FC = () => {
         <div className="hero-buttons">
           <button 
             className="btn-primary"
-            onClick={() => navigate('/products')}
+            onClick={() => navigate(AppRouter.AppRoute.Products)} 
           >
             {t("hero.exploreButton")}
           </button>
           <button 
             className="btn-secondary"
-            onClick={() => navigate('/login')}
+            onClick={() => navigate(AppRouter.AppRoute.login)}
           >
             {t("hero.loginButton")}
           </button>

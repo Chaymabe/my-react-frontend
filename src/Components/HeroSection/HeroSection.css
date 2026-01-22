@@ -1,16 +1,23 @@
-/* Hero Section */
 .hero-section {
-  height: 90vh; /* réduire légèrement pour rapprocher BestSellers */
+  height: 90vh;
   display: flex;
   justify-content: center;
   align-items: center;
   text-align: center;
-  background: linear-gradient(135deg, #000, #111);
+
+  /* Image de fond + overlay radial pour laisser lampe visible */
+  background: 
+    radial-gradient(circle at center, rgba(0,0,0,0) 40%, rgba(0,0,0,0.7) 100%), /* centre clair, bords sombres */
+    url('../../assets/Images/un-projecteur-sur-une-scene-ronde-noire-avec-une-piece-sombre.jpg') no-repeat center center;
+  background-size: cover;
+  background-position: center center;
+
   position: relative;
   overflow: hidden;
   padding: 0 2rem;
-  margin-bottom: 0; /* enlever espace en bas */
+  margin-top: 0;
 }
+
 
 .hero-content h1 {
   font-size: 4rem;
@@ -22,15 +29,23 @@
   -webkit-text-fill-color: transparent;
   animation: fadeInUp 1.2s ease forwards;
   margin-bottom: 1rem;
+  margin-top: 0;
+
+  /* Effet shiny doux */
+  text-shadow: 0 0 10px rgba(255,255,255,0.2), 
+               0 0 20px rgba(255,255,255,0.15);
 }
 
 .hero-content p {
   font-size: 1.5rem;
   color: #ddd;
-  margin-bottom: 1.5rem; /* réduire un peu */
+  margin-bottom: 1.5rem;
   max-width: 700px;
   line-height: 1.5;
   animation: fadeInUp 1.5s ease forwards;
+
+  /* Douce brillance aussi pour cohérence */
+  text-shadow: 0 0 6px rgba(255,255,255,0.1);
 }
 
 .hero-buttons {

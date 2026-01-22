@@ -1,5 +1,9 @@
+import Products from "../../pages/Products";
+import HeroSection from "../../Components/HeroSection/HeroSection";
+
 export const AppRouter = {
     AppRoute : {
-        login : '/login'
+        login : '/login',
+        Products:'/Products'
     }
 }
